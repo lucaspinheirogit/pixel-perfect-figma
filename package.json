@@ -1,56 +1,45 @@
 {
   "name": "pic-and-go",
-  "version": "0.1.0",
+  "version": "1.1.0",
   "private": true,
+  "description": "Chrome extension for pixel-perfect comparisons: capture a page and overlay it on another one.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "cross-env INLINE_RUNTIME_CHUNK=false react-scripts build",
-    "watch": "cross-env INLINE_RUNTIME_CHUNK=false cra-build-watch",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ],
-    "env": {
-      "webextensions": true
-    }
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "dev": "vite build --watch --mode development",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "demo": "npx --yes serve demo -l 5500"
   },
   "dependencies": {
-    "@heroicons/react": "^2.0.18",
-    "clsx": "^2.0.0",
-    "html2canvas": "^1.4.1",
-    "lodash": "^4.17.21",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1",
-    "tailwind-merge": "^1.14.0",
-    "typescript": "^5.2.2"
+    "@heroicons/react": "^2.2.0",
+    "clsx": "^2.1.1",
+    "html2canvas-pro": "^2.6.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@types/chrome": "0.0.245",
-    "@types/lodash": "^4.14.198",
-    "@types/node": "^20.6.0",
-    "@types/react": "^18.2.21",
-    "@types/react-dom": "^18.2.7",
-    "autoprefixer": "^10.4.15",
-    "cra-build-watch": "^3.4.0",
-    "cross-env": "^7.0.3",
-    "postcss": "^8.4.29",
-    "tailwindcss": "^3.3.3"
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4"
   }
 }
