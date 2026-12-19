@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbit — implementation</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Deliberate implementation drift, so the overlay has something to show. -->
+    <style>
+      :root {
+        --hero-title: 52px;
+        --gap: 20px;
+        --section-pad: 88px;
+        --accent: oklch(72% 0.16 40);
+      }
+      .hero p {
+        line-height: 1.7;
+      }
+      .card {
+        padding: 26px 28px;
+      }
+      .nav {
+        height: 76px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="logo">or<span>bit</span></div>
+        <nav class="links"><a>Product</a><a>Pricing</a><a>Customers</a><a>Docs</a></nav>
+        <a class="btn" href="#">Start free</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap hero">
+        <div>
+          <h1>Ship pixel-perfect pages, every time.</h1>
+          <p>
+            Orbit keeps design and code in sync. Compare every build against the source of truth and catch drift before
+            your users do.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#">Get started</a><a class="btn ghost" href="#">Book a demo</a>
+          </div>
+        </div>
+        <img src="hero.svg" alt="Orbit dashboard illustration" width="480" height="320" />
+      </section>
+      <section class="features">
+        <div class="wrap">
+          <h2>Everything you need to stay on spec</h2>
+          <div class="grid">
+            <div class="card">
+              <div class="icon"></div>
+              <h3>Visual diffs</h3>
+              <p>Overlay the design on any page and spot every misaligned pixel.</p>
+            </div>
+            <div class="card">
+              <div class="icon"></div>
+              <h3>Shared baselines</h3>
+              <p>Keep one approved capture per page so the whole team compares against the same thing.</p>
+            </div>
+            <div class="card">
+              <div class="icon"></div>
+              <h3>Works anywhere</h3>
+              <p>Local dev servers, staging, production: if it opens in Chrome, Orbit can check it.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap pricing">
+        <h2>Simple pricing</h2>
+        <div class="grid">
+          <div class="plan">
+            <h3>Starter</h3>
+            <div class="price">$0</div>
+            <ul>
+              <li>1 project</li>
+              <li>50 captures / month</li>
+              <li>Community support</li>
+            </ul>
+            <a class="btn ghost" href="#">Choose Starter</a>
+          </div>
+          <div class="plan popular">
+            <h3>Team</h3>
+            <div class="price">$24</div>
+            <ul>
+              <li>10 projects</li>
+              <li>Unlimited captures</li>
+              <li>Shared baselines</li>
+            </ul>
+            <a class="btn" href="#">Choose Team</a>
+          </div>
+          <div class="plan">
+            <h3>Enterprise</h3>
+            <div class="price">Custom</div>
+            <ul>
+              <li>Unlimited projects</li>
+              <li>SSO and audit log</li>
+              <li>Dedicated support</li>
+            </ul>
+            <a class="btn ghost" href="#">Contact sales</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="wrap">© 2026 Orbit Labs (fictional company for testing) · Privacy · Terms</div></footer>
+  </body>
+</html>

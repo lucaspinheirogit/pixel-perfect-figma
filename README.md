@@ -31,14 +31,18 @@ The screenshot is kept until you clear it, so you can apply it to as many pages 
 
 ### Try it with the demo pages
 
-`demo/right-page.html` (the "design") and `demo/wrong-page.html` (the "implementation") differ on purpose.
+`demo/landing/` holds a fake product site in two versions: `design.html` (the reference) and `build.html` (the implementation).
 
 ```bash
 npm run demo
 ```
 
-Then open <http://localhost:5500/right-page.html>, take a screenshot, open
-<http://localhost:5500/wrong-page.html> and apply it.
+Then open <http://localhost:5500/landing/design.html>, take a screenshot, open
+<http://localhost:5500/landing/build.html> and apply it. The build page has deliberate differences (headline
+size, nav height, spacing, accent colour). The simpler `right-page.html` and `wrong-page.html` pair is there too.
+
+To try the popup without installing the extension, run `npm run harness`. See
+[docs/development.md](docs/development.md#testing-without-installing-the-extension).
 
 ### Limitations
 

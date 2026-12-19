@@ -1,0 +1,161 @@
+/* Fake "Orbit" product landing page used to try Pic & Go. Colours use oklch() on purpose. */
+:root {
+  --brand: oklch(55% 0.22 280);
+  --brand-soft: oklch(94% 0.04 280);
+  --accent: oklch(70% 0.18 15);
+  --ink: oklch(22% 0.03 280);
+  --muted: oklch(50% 0.02 280);
+  --radius: 14px;
+  --gap: 24px;
+  --section-pad: 96px;
+  --hero-title: 56px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+header {
+  border-bottom: 1px solid oklch(92% 0.01 280);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.logo span {
+  color: var(--brand);
+}
+.links {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn.ghost {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: var(--section-pad) 0;
+}
+.hero h1 {
+  font-size: var(--hero-title);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 20px;
+}
+.hero p {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+.hero .actions {
+  display: flex;
+  gap: 12px;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.features {
+  background: var(--brand-soft);
+  padding: var(--section-pad) 0;
+}
+.features h2,
+.pricing h2 {
+  font-size: 36px;
+  margin: 0 0 40px;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 1px 2px oklch(20% 0.02 280 / 0.08);
+}
+.card .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  margin-bottom: 18px;
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.pricing {
+  padding: var(--section-pad) 0;
+}
+.plan {
+  border: 1px solid oklch(90% 0.02 280);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.plan.popular {
+  border: 2px solid var(--brand);
+}
+.price {
+  font-size: 44px;
+  font-weight: 800;
+  margin: 12px 0 20px;
+}
+.plan ul {
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 2;
+  margin: 0 0 24px;
+}
+footer {
+  border-top: 1px solid oklch(92% 0.01 280);
+  padding: 40px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
