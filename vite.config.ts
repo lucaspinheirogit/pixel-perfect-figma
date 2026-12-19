@@ -17,7 +17,7 @@ function html2canvasVendor(): Plugin {
   const source = resolve(dirname(require.resolve('html2canvas-pro')), 'html2canvas-pro.min.js')
 
   return {
-    name: 'pic-and-go:html2canvas-vendor',
+    name: 'pixel-perfect-overlay:html2canvas-vendor',
     buildStart() {
       this.addWatchFile(source)
     },

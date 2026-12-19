@@ -1,4 +1,4 @@
-import type { Screenshot, Status } from './types'
+import type { BlendMode, Screenshot, Status } from './types'
 
 /**
  * Persistent data (survives browser restarts) lives in `chrome.storage.local`.
@@ -10,6 +10,9 @@ import type { Screenshot, Status } from './types'
 export type LocalState = {
   screenshot?: Screenshot
   opacity?: number
+  mode?: BlendMode
+  /** Show the meme pictures in status messages. Off by default. */
+  funMode?: boolean
 }
 
 export type SessionState = {
@@ -17,10 +20,13 @@ export type SessionState = {
 }
 
 export const DEFAULT_OPACITY = 50
+export const DEFAULT_MODE: BlendMode = 'normal'
 export const IDLE: Status = { state: 'idle' }
 
+const LOCAL_KEYS = ['screenshot', 'opacity', 'mode', 'funMode'] as const
+
 export async function getLocalState(): Promise<LocalState> {
-  return (await chrome.storage.local.get(['screenshot', 'opacity'])) as LocalState
+  return (await chrome.storage.local.get([...LOCAL_KEYS])) as LocalState
 }
 
 export async function getStatus(): Promise<Status> {
@@ -33,13 +39,14 @@ export function setStatus(status: Status): Promise<void> {
 }
 
 export function saveScreenshot(screenshot: Screenshot): Promise<void> {
-  return chrome.storage.local.set({ screenshot, opacity: DEFAULT_OPACITY } satisfies LocalState)
+  return chrome.storage.local.set({ screenshot } satisfies LocalState)
 }
 
-export function saveOpacity(opacity: number): Promise<void> {
-  return chrome.storage.local.set({ opacity } satisfies LocalState)
+export function saveSettings(settings: Pick<LocalState, 'opacity' | 'mode' | 'funMode'>): Promise<void> {
+  return chrome.storage.local.set(settings)
 }
 
-export async function clearAll(): Promise<void> {
-  await chrome.storage.local.remove(['screenshot', 'opacity'])
+/** Deletes the screenshot but keeps the user's settings. */
+export async function clearScreenshot(): Promise<void> {
+  await chrome.storage.local.remove('screenshot')
 }

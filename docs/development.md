@@ -25,7 +25,13 @@ each injected function from its source inside that iframe, as Chrome does. The b
 "tab" between the fake design page, the fake build page and a blocked `chrome://` page. The message log shows
 every command and injection.
 
-![The test harness: the real popup on the left with a log of every message below it, and the build page on the right with the design overlaid at 50%.](screenshots/harness.jpg)
+It behaves like Chrome where it matters for the popup:
+
+- the popup is reopened after every navigation, as Chrome closes it when you leave the page;
+- it is sized to its content, up to Chrome's 600px popup limit;
+- `fakeChrome.commands._fire('toggle-overlay')` in the console simulates the keyboard shortcut.
+
+![The test harness: the real popup on the left with the overlay switched on and a log of every message below it, and the build page on the right with the design overlaid at 50%.](screenshots/harness.jpg)
 
 It does not cover the real extension sandbox: manifest permissions, isolated worlds, service-worker restarts and
 the popup closing when you click the page. Do a final check in Chrome with **Load unpacked**.
@@ -34,8 +40,8 @@ the popup closing when you click the page. Do a final check in Chrome with **Loa
 
 - **Popup**: right-click inside the popup, then **Inspect**.
 - **Background worker**: `chrome://extensions`, then **Inspect views: service worker**. Failed commands are
-  logged there as `[Pic & Go]`.
-- **Injected code**: the inspected page's DevTools. Pick the _Pic & Go_ context in the console's context menu.
+  logged there as `[Pixel Perfect Overlay]`.
+- **Injected code**: the inspected page's DevTools. Pick the _Pixel Perfect Overlay_ context in the console's context menu.
 
 ## Scripts
 
@@ -54,8 +60,9 @@ the popup closing when you click the page. Do a final check in Chrome with **Loa
 ```text
 popup.html              popup entry (Vite HTML entry)
 public/manifest.json    extension manifest, copied as-is
-public/*.png, *.ico     icons
-src/popup/              React popup: App, StatusBanner, Button, useExtensionState, memes in assets/
+public/icon.svg         icon source; public/icons/ holds the rendered PNGs (npm run icons)
+src/popup/              React popup: App, ui (Button, Card, Switch, Segmented, Logo), StatusToast,
+                        useExtensionState, usePageState; fun-mode memes in assets/
 src/background/         service worker: handles Commands, injects page functions
 src/content/page.ts     functions injected into the page (must stay self-contained)
 src/shared/             types and storage helpers shared by popup and worker
@@ -63,18 +70,24 @@ demo/                   pages to try the overlay on: landing/ (a fake product si
                         and the original right/wrong pages
 dev/                    fake-Chrome test harness (harness.html, fake-chrome.js)
 docs/                   these docs; screenshots/ holds the README and docs images
+scripts/render-icons.mjs  renders the PNG icons
 vite.config.ts          build, including the plugin that copies html2canvas-pro into dist/vendor
 ```
 
 ## Updating the screenshots
 
-The images in `docs/screenshots/` come from the harness at a 1280×800 viewport. Capture the design page, apply it on
-the build page at 50%, and take:
+The images in `docs/screenshots/` come from the harness at a 1280×800 viewport (`npm run harness`). Capture the
+design page, open the build page, turn the overlay on, wait for the status message to go away, then take:
 
-- `harness.jpg`: the whole window
-- `overlay.jpg`: the page area only, without the harness toolbar
-- `popup.jpg`: the popup area, after the banner has cleared
-- `popup-applied.jpg`: the popup area while the "Screenshot applied!" banner is showing
+| File              | State                                      | Crop                                 |
+| ----------------- | ------------------------------------------ | ------------------------------------ |
+| `overlay.jpg`     | Normal, 50%                                | Page area, below the harness toolbar |
+| `difference.jpg`  | Difference, 100%                           | Page area                            |
+| `popup.jpg`       | Normal, 50%                                | Popup area                           |
+| `popup-empty.jpg` | Before any capture                         | Popup area                           |
+| `popup-dark.jpg`  | Difference, 100%, dark colour scheme       | Popup area                           |
+| `popup-fun.jpg`   | Fun mode on, while "Overlay applied" shows | Popup area                           |
+| `harness.jpg`     | Normal, 50%                                | Whole window                         |
 
 ## Releasing
 
@@ -83,5 +96,5 @@ the build page at 50%, and take:
 3. Zip the contents of `dist/` (not the folder itself) and upload it to the Chrome Web Store dashboard:
 
    ```bash
-   cd dist && zip -r ../pic-and-go.zip . && cd ..
+   cd dist && zip -r ../pixel-perfect-overlay.zip . && cd ..
    ```

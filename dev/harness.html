@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Pic &amp; Go — test harness</title>
+    <title>Pixel Perfect Overlay — test harness</title>
     <style>
       body {
         margin: 0;
@@ -10,13 +10,13 @@
           13px system-ui,
           sans-serif;
         display: grid;
-        grid-template-columns: 420px 1fr;
+        grid-template-columns: 360px 1fr;
         height: 100vh;
       }
       aside {
         border-right: 1px solid #ddd;
         display: grid;
-        grid-template-rows: auto 1fr 160px;
+        grid-template-rows: auto auto 1fr;
         min-height: 0;
         background: #fafafa;
       }
@@ -29,7 +29,7 @@
       }
       #popup {
         border: 0;
-        width: 420px;
+        width: 360px;
         height: 100%;
         background: #fff;
       }
@@ -69,7 +69,7 @@
   <body>
     <aside>
       <h1>Popup (dist/popup.html) — fake chrome.* APIs</h1>
-      <iframe id="popup" title="Pic & Go popup"></iframe>
+      <iframe id="popup" title="Pixel Perfect Overlay popup"></iframe>
       <pre id="log" aria-label="Message log"></pre>
     </aside>
     <section>
@@ -120,11 +120,20 @@
       await import(new URL('background.js', distUrl).href)
 
       // Popup: the real built popup.html, with chrome injected before its scripts run.
+      // Like Chrome, which closes the popup when you go to another page, it is reopened after every navigation.
       const html = await (await fetch(new URL('popup.html', distUrl))).text()
-      document.getElementById('popup').srcdoc = html.replace(
+      const popupDoc = html.replace(
         '<head>',
         `<head><base href="${distUrl.href}"><script>window.chrome = parent.fakeChrome<\/script>`,
       )
+      const popupFrame = document.getElementById('popup')
+      const reopenPopup = () => (popupFrame.srcdoc = popupDoc)
+      // Chrome sizes the popup to its content, up to 600px tall.
+      popupFrame.addEventListener('load', () => {
+        const body = popupFrame.contentDocument.body
+        new ResizeObserver(() => (popupFrame.style.height = `${Math.min(body.scrollHeight, 600)}px`)).observe(body)
+      })
+      page.addEventListener('load', reopenPopup)
 
       document.querySelectorAll('[data-url]').forEach((b) => b.addEventListener('click', () => open(b.dataset.url)))
       document.getElementById('nav').addEventListener('submit', (e) => (e.preventDefault(), open(urlInput.value)))
