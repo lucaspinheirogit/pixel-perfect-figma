@@ -1,22 +1,33 @@
 {
   "manifest_version": 3,
-  "name": "Pic & Go",
-  "short_name": "Pic & Go",
-  "description": "Create pixel-perfect pages: capture a page and overlay it on another one.",
-  "version": "1.1.0",
+  "name": "Pixel Perfect Overlay",
+  "short_name": "Pixel Overlay",
+  "description": "Capture a design page and overlay it on your build to check every pixel, with opacity and difference modes.",
+  "version": "1.2.0",
   "minimum_chrome_version": "116",
   "icons": {
-    "16": "logo192.png",
-    "48": "logo192.png",
-    "128": "logo512.png"
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Pic & Go"
+    "default_title": "Pixel Perfect Overlay",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
   },
   "background": {
     "service_worker": "background.js",
     "type": "module"
+  },
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": { "default": "Alt+Shift+O" },
+      "description": "Show or hide the overlay on the current page"
+    }
   },
   "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"]
 }

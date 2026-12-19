@@ -5,8 +5,9 @@
  * world, so they MUST be self-contained: no imports, no closures over module
  * variables, and only JSON-serialisable arguments and return values.
  */
+import type { OverlayStyle } from '../shared/types'
 
-export const OVERLAY_ID = 'pic-and-go-overlay'
+export const OVERLAY_ID = 'pixel-perfect-overlay'
 
 type Html2Canvas = (element: HTMLElement, options?: Record<string, unknown>) => Promise<HTMLCanvasElement>
 
@@ -42,7 +43,7 @@ export async function capturePage(overlayId: string): Promise<PageCapture> {
 }
 
 /** Shows (or updates) the screenshot as a click-through overlay anchored to the top-left of the document. */
-export function showOverlay(overlayId: string, dataUrl: string, width: number, opacity: number): void {
+export function showOverlay(overlayId: string, dataUrl: string, width: number, style: OverlayStyle): void {
   let img = document.getElementById(overlayId) as HTMLImageElement | null
 
   if (!img) {
@@ -67,18 +68,26 @@ export function showOverlay(overlayId: string, dataUrl: string, width: number, o
     'border: 0',
     'pointer-events: none',
     'z-index: 2147483647',
-    `opacity: ${opacity / 100}`,
+    `opacity: ${style.opacity / 100}`,
+    `mix-blend-mode: ${style.mode === 'difference' ? 'difference' : 'normal'}`,
   ].join(';')
 }
 
-/** Changes the overlay opacity. Returns false when there is no overlay on this page. */
-export function setOverlayOpacity(overlayId: string, opacity: number): boolean {
+/** Updates the overlay's opacity and blend mode. Returns false when there is no overlay on this page. */
+export function styleOverlay(overlayId: string, style: OverlayStyle): boolean {
   const img = document.getElementById(overlayId)
   if (!img) return false
-  img.style.opacity = String(opacity / 100)
+  img.style.opacity = String(style.opacity / 100)
+  img.style.mixBlendMode = style.mode === 'difference' ? 'difference' : 'normal'
   return true
 }
 
-export function removeOverlay(overlayId: string): void {
-  document.getElementById(overlayId)?.remove()
+export function removeOverlay(overlayId: string): boolean {
+  const img = document.getElementById(overlayId)
+  img?.remove()
+  return Boolean(img)
+}
+
+export function hasOverlay(overlayId: string): boolean {
+  return document.getElementById(overlayId) !== null
 }

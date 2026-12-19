@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+:root {
+  color-scheme: light dark;
+}
+
 body {
   margin: 0;
   font-family:
@@ -11,4 +15,14 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-zinc-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--color-zinc-950);
+  }
 }

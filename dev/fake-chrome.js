@@ -1,10 +1,11 @@
 /**
- * A tiny fake of the chrome.* extension APIs Pic & Go uses, so the real built
+ * A tiny fake of the chrome.* extension APIs Pixel Perfect Overlay uses, so the real built
  * extension in dist/ can run in a normal browser tab (see dev/harness.html).
  *
  * - chrome.storage.local / session with onChanged
  * - chrome.runtime.sendMessage / onMessage (popup ⇄ background)
  * - chrome.tabs.query: the "active tab" is the harness's page iframe
+ * - chrome.commands.onCommand: call `fakeChrome.commands._fire('toggle-overlay')` to simulate the shortcut
  * - chrome.scripting.executeScript: runs files or serialised functions inside that iframe,
  *   the way Chrome does (functions are stringified, args JSON-cloned)
  */
@@ -41,6 +42,7 @@ export function createFakeChrome({ getTab, distUrl, log = () => {} }) {
   }
 
   const messageListeners = new Set()
+  const commandListeners = new Set()
 
   const chrome = {
     storage: {
@@ -63,6 +65,13 @@ export function createFakeChrome({ getTab, distUrl, log = () => {} }) {
             if (keepOpen !== true && !answered) resolve(undefined)
           }
         })
+      },
+    },
+    commands: {
+      onCommand: { addListener: (l) => commandListeners.add(l), removeListener: (l) => commandListeners.delete(l) },
+      _fire(name) {
+        log('keyboard shortcut', name)
+        return Promise.all([...commandListeners].map((l) => l(name)))
       },
     },
     tabs: {

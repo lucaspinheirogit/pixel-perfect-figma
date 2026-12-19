@@ -1,4 +1,4 @@
-/* Fake "Orbit" product landing page used to try Pic & Go. Colours use oklch() on purpose. */
+/* Fake "Orbit" product landing page used to try Pixel Perfect Overlay. Colours use oklch() on purpose. */
 :root {
   --brand: oklch(55% 0.22 280);
   --brand-soft: oklch(94% 0.04 280);

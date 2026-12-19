@@ -1,31 +1,49 @@
-# 📸 Pic & Go
+<h1><img src="public/icon.svg" width="36" height="36" alt="" align="top"> Pixel Perfect Overlay</h1>
 
-A Chrome extension for building **pixel-perfect** pages. Capture the page with the reference design, open the page
-you are building, and lay the screenshot over it as a semi-transparent, click-through overlay. Every misaligned pixel
-shows.
-
-![The design captured from one page and laid over its implementation at 50% opacity. The headline, paragraph, buttons and illustration all show a second, offset copy where the build drifts from the design.](docs/screenshots/overlay.jpg)
+A Chrome extension for building pixel-perfect pages. Capture the page with the reference design, open the page you
+are building, and lay the capture over it. Fade it in and out with the opacity slider, or switch to **Difference**
+mode, where matching pixels turn black and every mismatch lights up.
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/popup.jpg" width="320" alt="The popup with Take screenshot and Apply screenshot buttons, an opacity slider at 50%, Hide overlay and Clear buttons, and a preview of the captured page."></td>
-    <td><img src="docs/screenshots/popup-applied.jpg" width="320" alt="The popup right after applying, with a green 'Screenshot applied!' banner and a celebratory toast meme."></td>
+    <td width="50%"><img src="docs/screenshots/overlay.jpg" alt="Normal mode: the design laid over the build at 50% opacity. The headline, paragraph, buttons and illustration each show an offset second copy where the build drifts from the design."></td>
+    <td width="50%"><img src="docs/screenshots/difference.jpg" alt="Difference mode at 100%: the page turns mostly black where it matches the design, while the shifted headline, buttons, illustration and section backgrounds glow in bright colours."></td>
   </tr>
   <tr>
-    <td align="center">The popup</td>
-    <td align="center">Right after <b>Apply screenshot</b></td>
+    <td align="center"><b>Normal</b> at 50%: see both layers</td>
+    <td align="center"><b>Difference</b> at 100%: only the drift lights up</td>
   </tr>
 </table>
 
 ## Features
 
-- **Full-page capture**: the whole document, not just the visible part, whatever the scroll position.
-- **Click-through overlay** anchored to the top of the page, so it scrolls with the content and never blocks clicks.
-- **Opacity slider** that updates the overlay live.
-- **Reusable capture**: the screenshot is kept until you clear it, so you can apply it to any page or tab.
-- **Modern CSS**: renders `oklch()` and other recent colour functions (via
-  [html2canvas-pro](https://github.com/yorickshan/html2canvas-pro)).
-- **No host permissions**: code runs on a page only when you click a button (`activeTab`).
+- **Full-page capture** of the whole document, not just what's on screen, whatever the scroll position.
+- **Click-through overlay** anchored to the top of the page. It scrolls with the content and never blocks clicks.
+- **Opacity** slider with 25 / 50 / 75 / 100 presets, applied live.
+- **Difference blend mode** to spot 1px shifts, colour changes and spacing drift at a glance.
+- **Keyboard shortcut**: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> shows or hides the overlay without opening the
+  popup. Change it at `chrome://extensions/shortcuts`.
+- **Reusable reference**: kept until you delete it, so you can apply it to any page or tab.
+- **Modern CSS**: renders `oklch()` and other recent colour functions, through
+  [html2canvas-pro](https://github.com/yorickshan/html2canvas-pro).
+- **Light and dark** popup, following your system theme.
+- **No host permissions**: code runs on a page only when you use the extension (`activeTab`).
+- **Fun mode** (off by default) adds the original meme reactions to status messages.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/popup-empty.jpg" width="240" alt="The popup before any capture: an empty Reference card with a Capture this page button, and a greyed-out Compare card."></td>
+    <td><img src="docs/screenshots/popup.jpg" width="240" alt="The popup with a captured reference: thumbnail, page address, size and capture time, Recapture and Delete buttons, the Show overlay switch turned on, opacity at 50% and Normal blend mode."></td>
+    <td><img src="docs/screenshots/popup-dark.jpg" width="240" alt="The same popup in dark mode, with opacity at 100% and Difference blend mode selected."></td>
+    <td><img src="docs/screenshots/popup-fun.jpg" width="240" alt="Fun mode: an 'Overlay applied' status message with a meme of a man raising a glass in a toast."></td>
+  </tr>
+  <tr>
+    <td align="center">First run</td>
+    <td align="center">Comparing</td>
+    <td align="center">Dark mode</td>
+    <td align="center">Fun mode</td>
+  </tr>
+</table>
 
 ## Install (from source)
 
@@ -38,15 +56,17 @@ npm run build
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and pick the `dist/` folder.
-3. Pin **Pic & Go** to the toolbar.
+3. Pin **Pixel Perfect Overlay** to the toolbar.
 
 ## Use
 
-1. Open the reference page (a design export, a Figma prototype in the browser, the live site…).
-2. Open the popup and click **Take screenshot**.
-3. Go to the page you are building and click **Apply screenshot**.
-4. Drag the **Opacity** slider to compare.
-5. **Hide overlay** removes it from the current page. **Clear** deletes the stored screenshot.
+1. **Reference**: open the design page (an HTML export, a prototype, the live site…), open the popup and click
+   **Capture this page**.
+2. **Compare**: go to the page you are building, open the popup and turn on **Show overlay on this page**.
+3. Adjust the **Opacity**, or switch the **Blend mode** to **Difference**.
+4. Press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> to flick the overlay on and off while you fix things.
+
+**Recapture this page** replaces the reference. The trash button deletes it.
 
 ## Try it
 
@@ -57,9 +77,8 @@ deliberate drift: a smaller headline, a taller nav, tighter spacing and a differ
 npm run demo
 ```
 
-Open <http://localhost:5500/landing/design.html>, take a screenshot, then open
-<http://localhost:5500/landing/build.html> and apply it. The simpler `right-page.html` / `wrong-page.html` pair
-is there too.
+Open <http://localhost:5500/landing/design.html> and capture it. Then open
+<http://localhost:5500/landing/build.html> and show the overlay.
 
 **Without installing the extension**, run `npm run harness` and open <http://localhost:5502/dev/harness.html>. It
 runs the built popup and background worker in a normal tab with fake Chrome APIs. See
@@ -67,11 +86,12 @@ runs the built popup and background worker in a normal tab with fake Chrome APIs
 
 ## Limitations
 
-- Chrome blocks extensions on `chrome://` pages, the Chrome Web Store and other extensions' pages. The popup shows
-  an error there.
+- Chrome blocks extensions on `chrome://` pages, the Chrome Web Store and other extensions' pages. The popup says so
+  and disables capture there.
 - On `file://` pages, turn on **Allow access to file URLs** for the extension, or serve the files over http.
 - The capture re-renders the DOM rather than copying pixels, so some content may not appear: cross-origin images
   served without CORS, `<iframe>` content and some CSS filters.
+- The overlay is removed when the page reloads or navigates. Show it again from the popup or with the shortcut.
 
 ## Develop
 
@@ -83,6 +103,7 @@ npm run lint
 npm run format
 ```
 
-- [docs/development.md](docs/development.md): setup, testing, debugging, scripts, project layout, releasing.
+- [docs/development.md](docs/development.md): setup, testing, debugging, scripts, project layout, screenshots,
+  releasing.
 - [docs/architecture.md](docs/architecture.md): how the popup, background worker and injected code fit together.
 - [CHANGELOG.md](CHANGELOG.md)
