@@ -70,7 +70,7 @@ header {
   grid-template-columns: 1.1fr 1fr;
   gap: 48px;
   align-items: center;
-  padding: var(--section-pad) 0;
+  padding-block: var(--section-pad);
 }
 .hero h1 {
   font-size: var(--hero-title);
@@ -95,7 +95,7 @@ header {
 }
 .features {
   background: var(--brand-soft);
-  padding: var(--section-pad) 0;
+  padding-block: var(--section-pad);
 }
 .features h2,
 .pricing h2 {
@@ -132,7 +132,7 @@ header {
   line-height: 1.55;
 }
 .pricing {
-  padding: var(--section-pad) 0;
+  padding-block: var(--section-pad);
 }
 .plan {
   border: 1px solid oklch(90% 0.02 280);
