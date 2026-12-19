@@ -28,6 +28,8 @@ function html2canvasVendor(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  // Relative URLs: the extension doesn't care, and dist/ can then be served from a sub-path (dev/harness.html).
+  base: './',
   plugins: [react(), tailwindcss(), html2canvasVendor()],
   build: {
     outDir: 'dist',

@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "demo": "npx --yes serve demo -l 5500"
+    "demo": "npx --yes serve demo -l 5500",
+    "harness": "npm run build && echo \"Open http://localhost:5502/dev/harness.html\" && npx --yes serve . -l 5502"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

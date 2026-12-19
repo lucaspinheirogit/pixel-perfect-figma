@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pic &amp; Go — test harness</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          13px system-ui,
+          sans-serif;
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        height: 100vh;
+      }
+      aside {
+        border-right: 1px solid #ddd;
+        display: grid;
+        grid-template-rows: auto 1fr 160px;
+        min-height: 0;
+        background: #fafafa;
+      }
+      aside h1 {
+        font-size: 13px;
+        margin: 0;
+        padding: 8px 10px;
+        background: #222;
+        color: #fff;
+      }
+      #popup {
+        border: 0;
+        width: 420px;
+        height: 100%;
+        background: #fff;
+      }
+      #log {
+        margin: 0;
+        padding: 6px 10px;
+        overflow: auto;
+        border-top: 1px solid #ddd;
+        font:
+          11px ui-monospace,
+          monospace;
+        white-space: pre-wrap;
+      }
+      section {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-width: 0;
+      }
+      .bar {
+        display: flex;
+        gap: 6px;
+        padding: 6px;
+        border-bottom: 1px solid #ddd;
+        background: #f1f1f1;
+      }
+      .bar input {
+        flex: 1;
+        padding: 4px 8px;
+      }
+      #page {
+        border: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>Popup (dist/popup.html) — fake chrome.* APIs</h1>
+      <iframe id="popup" title="Pic & Go popup"></iframe>
+      <pre id="log" aria-label="Message log"></pre>
+    </aside>
+    <section>
+      <form class="bar" id="nav">
+        <button type="button" data-url="../demo/landing/design.html">Design page</button>
+        <button type="button" data-url="../demo/landing/build.html">Build page</button>
+        <button type="button" data-url="chrome://extensions">chrome:// page</button>
+        <input id="url" aria-label="Active tab URL" />
+        <button>Go</button>
+      </form>
+      <iframe id="page" title="Active tab"></iframe>
+    </section>
+
+    <script type="module">
+      import { createFakeChrome } from './fake-chrome.js'
+
+      const distUrl = new URL('../dist/', location.href)
+      const page = document.getElementById('page')
+      const urlInput = document.getElementById('url')
+      const logEl = document.getElementById('log')
+      let restricted = false
+
+      const log = (...parts) => {
+        const line = parts.map((p) => (typeof p === 'string' ? p : JSON.stringify(p))).join(' ')
+        logEl.textContent += `${new Date().toLocaleTimeString()} ${line}\n`
+        logEl.scrollTop = logEl.scrollHeight
+      }
+
+      function open(url) {
+        restricted = url.startsWith('chrome://')
+        urlInput.value = url
+        page.src = restricted ? 'about:blank' : url
+      }
+
+      const chrome = createFakeChrome({
+        distUrl,
+        log,
+        getTab: () => ({
+          url: restricted ? urlInput.value : page.contentWindow.location.href,
+          window: page.contentWindow,
+          restricted,
+        }),
+      })
+      window.fakeChrome = chrome
+
+      // Background service worker: the real built file, sharing this window's fake chrome.
+      globalThis.chrome = chrome
+      await import(new URL('background.js', distUrl).href)
+
+      // Popup: the real built popup.html, with chrome injected before its scripts run.
+      const html = await (await fetch(new URL('popup.html', distUrl))).text()
+      document.getElementById('popup').srcdoc = html.replace(
+        '<head>',
+        `<head><base href="${distUrl.href}"><script>window.chrome = parent.fakeChrome<\/script>`,
+      )
+
+      document.querySelectorAll('[data-url]').forEach((b) => b.addEventListener('click', () => open(b.dataset.url)))
+      document.getElementById('nav').addEventListener('submit', (e) => (e.preventDefault(), open(urlInput.value)))
+      open('../demo/landing/design.html')
+    </script>
+  </body>
+</html>

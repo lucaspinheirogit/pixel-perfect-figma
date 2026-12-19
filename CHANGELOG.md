@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `demo/landing/`: a fake product landing page in design and build versions with deliberate differences, using `oklch()` colours.
+- `npm run harness`: runs the built extension in a normal tab with fake `chrome.*` APIs (`dev/`).
+- Built asset URLs are now relative (`base: './'`), so `dist/` can be served from a sub-path.
+
 ## 1.1.0
 
 ### Changed
