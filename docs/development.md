@@ -25,6 +25,8 @@ each injected function from its source inside that iframe, as Chrome does. The b
 "tab" between the fake design page, the fake build page and a blocked `chrome://` page. The message log shows
 every command and injection.
 
+![The test harness: the real popup on the left with a log of every message below it, and the build page on the right with the design overlaid at 50%.](screenshots/harness.jpg)
+
 It does not cover the real extension sandbox: manifest permissions, isolated worlds, service-worker restarts and
 the popup closing when you click the page. Do a final check in Chrome with **Load unpacked**.
 
@@ -37,14 +39,15 @@ the popup closing when you click the page. Do a final check in Chrome with **Loa
 
 ## Scripts
 
-| Script                            | Does                                          |
-| --------------------------------- | --------------------------------------------- |
-| `npm run dev`                     | Watch build into `dist/`                      |
-| `npm run build`                   | Typecheck, then production build into `dist/` |
-| `npm run typecheck`               | `tsc -b` for the app and the config files     |
-| `npm run lint`                    | ESLint (typescript-eslint, React Hooks rules) |
-| `npm run format` / `format:check` | Prettier                                      |
-| `npm run demo`                    | Serve `demo/` on <http://localhost:5500>      |
+| Script                            | Does                                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev`                     | Watch build into `dist/`                                                                |
+| `npm run build`                   | Typecheck, then production build into `dist/`                                           |
+| `npm run typecheck`               | `tsc -b` for the app and the config files                                               |
+| `npm run lint`                    | ESLint (typescript-eslint, React Hooks rules)                                           |
+| `npm run format` / `format:check` | Prettier                                                                                |
+| `npm run demo`                    | Serve `demo/` on <http://localhost:5500>                                                |
+| `npm run harness`                 | Build, then serve the fake-Chrome test page on <http://localhost:5502/dev/harness.html> |
 
 ## Project layout
 
@@ -59,8 +62,19 @@ src/shared/             types and storage helpers shared by popup and worker
 demo/                   pages to try the overlay on: landing/ (a fake product site, design vs. build)
                         and the original right/wrong pages
 dev/                    fake-Chrome test harness (harness.html, fake-chrome.js)
+docs/                   these docs; screenshots/ holds the README and docs images
 vite.config.ts          build, including the plugin that copies html2canvas-pro into dist/vendor
 ```
+
+## Updating the screenshots
+
+The images in `docs/screenshots/` come from the harness at a 1280×800 viewport. Capture the design page, apply it on
+the build page at 50%, and take:
+
+- `harness.jpg`: the whole window
+- `overlay.jpg`: the page area only, without the harness toolbar
+- `popup.jpg`: the popup area, after the banner has cleared
+- `popup-applied.jpg`: the popup area while the "Screenshot applied!" banner is showing
 
 ## Releasing
 
